@@ -1,0 +1,20 @@
+{
+  "buses": [
+    {"bus_id": "B101", "operator": "Kaveri Travels", "from": "Chennai", "to": "Bangalore", "date": "2026-12-11", "departs": "21:30", "ac": true, "sleeper": true, "price": 1150, "rating": 4.3},
+    {"bus_id": "B102", "operator": "Sri Murugan Travels", "from": "Chennai", "to": "Bangalore", "date": "2026-12-11", "departs": "22:00", "ac": true, "sleeper": true, "price": 980, "rating": 3.1},
+    {"bus_id": "B103", "operator": "Orange Lines", "from": "Chennai", "to": "Bangalore", "date": "2026-12-11", "departs": "22:15", "ac": true, "sleeper": true, "price": 1250, "rating": 4.6},
+    {"bus_id": "B104", "operator": "Green Way", "from": "Chennai", "to": "Bangalore", "date": "2026-12-11", "departs": "21:00", "ac": false, "sleeper": true, "price": 700, "rating": 3.9},
+    {"bus_id": "B105", "operator": "Kaveri Travels", "from": "Chennai", "to": "Bangalore", "date": "2026-12-11", "departs": "07:00", "ac": true, "sleeper": false, "price": 850, "rating": 4.1}
+  ],
+  "reviews": {
+    "B101": ["Clean bus, left on time", "AC worked well"],
+    "B102": ["AC not working", "AC not working, very hot", "Two hours late"],
+    "B103": ["Very comfortable"], "B104": ["Fine for the price"], "B105": ["Good day bus"]
+  },
+  "seats": {
+    "B101": [{"seat": "12U", "type": "window"}, {"seat": "8U", "type": "window"}, {"seat": "12L", "type": "window"}, {"seat": "5L", "type": "aisle"}],
+    "B102": [{"seat": "3U", "type": "window"}, {"seat": "4L", "type": "aisle"}]
+  },
+  "taken": {},
+  "holds": {}
+}

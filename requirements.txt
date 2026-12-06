@@ -1,0 +1,7 @@
+ollama
+mcp
+langgraph
+langchain-ollama
+langchain-mcp-adapters
+pytest
+pytest-asyncio
