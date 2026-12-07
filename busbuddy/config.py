@@ -2,7 +2,7 @@ import os
 from datetime import date
 
 MODEL = "qwen2.5:7b"      # the local model Ollama runs; use "qwen2.5:3b" if 7b is too slow
-NUM_CTX = 8192            # how many tokens the model can see at once (prompt + tools + chat)
+NUM_CTX = 4096            # how many tokens the model can see at once (prompt + tools + chat)
 USER_PHONE = "+919876543210"
 
 
