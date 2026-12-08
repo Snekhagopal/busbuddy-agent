@@ -11,6 +11,10 @@ from datetime import date
 from busbuddy import db
 from busbuddy.config import today
 from busbuddy.dates import resolve_date
+import os
+import re
+import time
+from datetime import date
 
 CITY_NAMES = {"bengaluru": "bangalore", "madras": "chennai"}   # other names people use
 
@@ -56,8 +60,14 @@ def search_buses(from_city: str, to_city: str, date: str,
         found.append({**bus, "date": day.isoformat()})
     return found
 
+def _slow() -> None:
+    """With SLOW_TOOLS=1, reads take 1 second, like a real API. Used to time parallel reads."""
+    if os.environ.get("SLOW_TOOLS") == "1":
+        time.sleep(1)
+
 
 def get_reviews(bus_id: str) -> dict:
+    _slow()
     data = db.load()
     _bus(data, bus_id)                                   # raises if the bus does not exist
     reviews = data["reviews"].get(bus_id, [])
@@ -66,6 +76,7 @@ def get_reviews(bus_id: str) -> dict:
 
 def get_seat_layout(bus_id: str, date: str) -> dict:
     """Every seat on this bus on this day, with its type and whether it is free."""
+    _slow()
     data = db.load()
     _bus(data, bus_id)
     day = _day(date).isoformat()

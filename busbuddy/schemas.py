@@ -23,11 +23,10 @@ DATE = {"type": "string", "description": "The travel day in the user's words, e.
 
 TOOLS = [
     tool("search_buses",
-         "Find buses between two cities on one day. Returns bus_id, operator, departs, ac, "
-         "sleeper, price in rupees, rating and the exact date. Returns [] when nothing matches.",
-         {"from_city": TEXT, "to_city": TEXT, "date": DATE,
-          "ac": {"type": "boolean"}, "sleeper": {"type": "boolean"},
-          "max_price": {"type": "integer", "description": "Highest price in rupees"}},
+         "Find buses between two cities on one day. The app adds the user's AC, sleeper and "
+         "budget filters itself. Returns bus_id, operator, departs, ac, sleeper, price in rupees, "
+         "rating and the exact date. Returns [] when nothing matches.",
+         {"from_city": TEXT, "to_city": TEXT, "date": DATE},
          ["from_city", "to_city", "date"]),
     tool("get_reviews",
          "Read passenger reviews of one bus. Always call this for every bus you might "

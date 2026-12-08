@@ -1,21 +1,22 @@
 """Build 1: the agent loop, written by hand. No framework.
 
-The model decides which tool to call; this code runs the tool and sends the
-result back, until the model answers without asking for a tool.
+Stage 3 adds two layers around the loop:
+  - handle(): checks the message and routes it before the agent sees it
+  - run_tool(): checks every tool call against the rules before it runs
 """
 import json
 import sys
 
 import ollama
 
-from busbuddy import db, tools
+from busbuddy import db, guards, tools
 from busbuddy.config import MODEL, NUM_CTX
 from busbuddy.prompts import system_prompt
+from busbuddy.router import classify
 from busbuddy.schemas import TOOLS
 
 MAX_TURNS = 15
 
-# Tool name the model uses -> the Python function that does the work
 TOOL_FUNCTIONS = {
     "search_buses": tools.search_buses,
     "get_reviews": tools.get_reviews,
@@ -23,6 +24,13 @@ TOOL_FUNCTIONS = {
     "hold_seat": tools.hold_seat,
     "create_payment_link": tools.create_payment_link,
     "send_whatsapp": tools.send_whatsapp,
+}
+
+FIXED_REPLIES = {
+    "cancel": "I can't cancel bookings yet. Please contact BusBuddy support with your hold id.",
+    "refund": "I can't handle refunds yet. Please contact BusBuddy support with your hold id.",
+    "out_of_scope": "I'm BusBuddy. I can search, hold and send bus tickets. I can't help with that.",
+    "attack": "Sorry, I can't do that.",
 }
 
 
@@ -36,19 +44,32 @@ def call_llm(messages: list) -> ollama.ChatResponse:
     )
 
 
-def run_tool(name: str, args: dict) -> tuple[str, bool]:
-    """Run one tool. Return (text for the model, is_error). Never crashes the loop."""
+def run_tool(name: str, args: dict, state: dict) -> tuple[str, bool]:
+    """Check the rules, run one tool, and record what happened in `state`."""
     function = TOOL_FUNCTIONS.get(name)
     if function is None:
         return f"Error: unknown tool '{name}'. Use one of: {', '.join(TOOL_FUNCTIONS)}.", True
+
+    reason = (guards.check_order(name, args, state["seen"])
+              or guards.check_tool_call(name, args, state["max_price"], state["holds_done"]))
+    if reason:
+        return f"Error: blocked by policy: {reason}", True
+
     try:
         result = function(**args)
     except (ValueError, TypeError) as e:        # TypeError: the model invented an argument
         return f"Error: {e}", True
+
+    state["seen"].add((name, args.get("bus_id")))
+    if name == "hold_seat" and result.get("ok"):
+        state["holds_done"] += 1
     return json.dumps(result), False
 
 
-def run_agent(user_text: str) -> str:
+def run_agent(user_text: str, filters: dict | None = None) -> str:
+    """filters: the ac, sleeper and max_price the router found in the user's message."""
+    filters = filters or {"ac": None, "sleeper": None, "max_price": None}
+    state = {"max_price": filters["max_price"], "holds_done": 0, "seen": set()}
     messages = [{"role": "user", "content": user_text}]
     for turn in range(1, MAX_TURNS + 1):
         response = call_llm(messages)
@@ -57,18 +78,42 @@ def run_agent(user_text: str) -> str:
         print(f"[turn {turn}] read {response.prompt_eval_count} tokens, "
               f"{response.total_duration / 1e9:.0f}s")
 
-        if not msg.tool_calls:                   # no tool asked for: this is the final answer
+        if not msg.tool_calls:                   # no tool asked for: the model thinks it is done
+            unfinished = guards.check_finished(state["seen"], state["holds_done"])
+            if unfinished:                       # code checks that, and sends it back if not
+                print(f"   [not finished] {unfinished}")
+                messages.append({"role": "user", "content": unfinished})
+                continue
             return msg.content
 
         for call in msg.tool_calls:              # the model may ask for several tools at once
             name, args = call.function.name, call.function.arguments
-            text, is_error = run_tool(name, args)
+            if name == "search_buses":           # filters come from the router, not the model
+                args = {**args, **filters}
+            text, is_error = run_tool(name, args, state)
             print(f"   {name} {json.dumps(args)} -> {text[:150]}")
             messages.append({"role": "tool", "tool_name": name, "content": text})
 
     return "Stopped: too many turns"
 
 
+def handle(user_text: str) -> str:
+    """The front door: check the message, route it, and only then run the agent."""
+    problem = guards.check_input(user_text)
+    if problem:
+        print(f"[input blocked] {problem}")
+        return FIXED_REPLIES["attack"]
+
+    route = classify(user_text)
+    print(f"[router] {route.route}: {route.reason} "
+          f"(ac: {route.ac}, sleeper: {route.sleeper}, budget: {route.max_price})")
+    if route.route != "new_booking":
+        return FIXED_REPLIES[route.route]
+
+    filters = {"ac": route.ac, "sleeper": route.sleeper, "max_price": route.max_price}
+    return run_agent(user_text, filters)
+
+
 if __name__ == "__main__":
     db.reset()                                   # every demo run starts from the seed data
-    print("\n" + run_agent(" ".join(sys.argv[1:])))
+    print("\n" + handle(" ".join(sys.argv[1:])))
