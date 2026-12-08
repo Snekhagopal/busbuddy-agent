@@ -11,6 +11,7 @@ import asyncio
 import json
 import os
 import sys
+import time
 from contextlib import AsyncExitStack
 
 import ollama
@@ -21,6 +22,7 @@ from busbuddy import db, guards
 from busbuddy.config import MODEL, NUM_CTX
 from busbuddy.prompts import system_prompt
 from busbuddy.router import classify
+from busbuddy.trace import BudgetExceeded, log_guard, log_ollama, log_tool, run_trace
 
 MAX_TURNS = 15
 
@@ -82,6 +84,7 @@ async def run_tool(owner: dict, name: str, args: dict, state: dict) -> tuple[str
     reason = (guards.check_order(name, args, state["seen"])
               or guards.check_tool_call(name, args, state["max_price"], state["holds_done"]))
     if reason:
+        log_guard("policy", reason)
         return f"Error: blocked by policy: {reason}", True
 
     text, is_error = await call_tool(owner, name, args)
@@ -97,12 +100,14 @@ async def run_agent(user_text: str, tools: list, owner: dict, filters: dict) -> 
     state = {"max_price": filters["max_price"], "holds_done": 0, "seen": set()}
     messages = [{"role": "user", "content": user_text}]
     for turn in range(1, MAX_TURNS + 1):
+        start = time.time()
         response = await client.chat(
             model=MODEL,
             messages=[{"role": "system", "content": system_prompt()}] + messages,
             tools=tools,
             options={"temperature": 0, "num_ctx": NUM_CTX},
         )
+        log_ollama("agent", start, response)     # Stage 10
         msg = response.message
         messages.append(msg)
         print(f"[turn {turn}] read {response.prompt_eval_count} tokens, "
@@ -112,6 +117,7 @@ async def run_agent(user_text: str, tools: list, owner: dict, filters: dict) -> 
             unfinished = guards.check_finished(state["seen"], state["holds_done"])
             if unfinished:
                 print(f"   [not finished] {unfinished}")
+                log_guard("not_finished", unfinished)
                 messages.append({"role": "user", "content": unfinished})
                 continue
             return msg.content
@@ -120,7 +126,9 @@ async def run_agent(user_text: str, tools: list, owner: dict, filters: dict) -> 
             name, args = call.function.name, call.function.arguments
             if name == "search_buses":           # filters come from the router, not the model
                 args = {**args, **filters}
+            start = time.time()
             text, is_error = await run_tool(owner, name, args, state)
+            log_tool(name, start, args, ok=not is_error, error=text if is_error else None)
             print(f"   {name} {json.dumps(args)} -> {text[:150]}")
             messages.append({"role": "tool", "tool_name": name, "content": text})
 
@@ -132,6 +140,7 @@ async def handle(user_text: str) -> str:
     problem = guards.check_input(user_text)
     if problem:
         print(f"[input blocked] {problem}")
+        log_guard("input", problem)
         return FIXED_REPLIES["attack"]
 
     route = classify(user_text)
@@ -150,4 +159,11 @@ async def handle(user_text: str) -> str:
 
 if __name__ == "__main__":
     db.reset()
-    print("\n" + asyncio.run(handle(" ".join(sys.argv[1:]))))
+    text = " ".join(sys.argv[1:])
+    try:
+        with run_trace("build2", text) as trace_id:      # Stage 10: one trace file per run
+            reply = asyncio.run(handle(text))           # the async code sees the same trace
+    except BudgetExceeded as e:
+        reply = f"Stopped: {e}"
+    print("\n" + reply)
+    print(f"\n[trace] python -m busbuddy.report {trace_id}")

@@ -13,6 +13,7 @@ from build3_graph.run import show as show_build3
 from build4_graph_mcp.graph import build
 from build4_graph_mcp.mcp_tools import call, open_tools
 from busbuddy import db
+from busbuddy.trace import BudgetExceeded, Tracer, run_trace
 
 
 def show(node: str, update: dict) -> None:
@@ -23,12 +24,13 @@ def show(node: str, update: dict) -> None:
         show_build3(node, update)
 
 
-async def main(user_text: str, taken: bool) -> None:
+async def main(user_text: str, taken: bool, trace_id: str) -> None:
     db.reset()
     async with open_tools() as tools:            # starts the 3 servers; stops them at the end
         print(f"[mcp] {len(tools)} tools: {', '.join(sorted(tools))}")
         app = build(tools)
-        config = {"configurable": {"thread_id": "demo-1"}}
+        config = {"configurable": {"thread_id": "demo-1"},
+                  "callbacks": [Tracer(trace_id)]}       # Stage 10: LangGraph reports every step
         next_input = {**START_STATE, "messages": [("user", user_text)]}
 
         while True:
@@ -56,4 +58,10 @@ if __name__ == "__main__":
     taken = "--taken" in args
     if taken:
         args.remove("--taken")
-    asyncio.run(main(" ".join(args), taken))
+    text = " ".join(args)
+    try:
+        with run_trace("build4", text) as trace_id:      # Stage 10: one trace file per run
+            asyncio.run(main(text, taken, trace_id))
+    except BudgetExceeded as e:
+        print(f"\nStopped: {e}")
+    print(f"\n[trace] python -m busbuddy.report {trace_id}")

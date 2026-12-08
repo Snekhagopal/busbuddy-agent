@@ -10,6 +10,7 @@ from langgraph.types import Command
 
 from build3_graph.graph import START_STATE, build
 from busbuddy import db, tools
+from busbuddy.trace import BudgetExceeded, Tracer, run_trace
 
 
 def show(node: str, update: dict) -> None:
@@ -39,15 +40,12 @@ def show(node: str, update: dict) -> None:
         print(f"[{node}] done")
 
 
-if __name__ == "__main__":
-    args = sys.argv[1:]
-    taken = "--taken" in args                    # simulate a faster customer
-    if taken:
-        args.remove("--taken")
+def main(user_text: str, taken: bool, trace_id: str) -> None:
     db.reset()
     app = build()
-    config = {"configurable": {"thread_id": "demo-1"}}
-    next_input = {**START_STATE, "messages": [("user", " ".join(args))]}
+    config = {"configurable": {"thread_id": "demo-1"},
+              "callbacks": [Tracer(trace_id)]}           # Stage 10: LangGraph reports every step
+    next_input = {**START_STATE, "messages": [("user", user_text)]}
 
     while True:
         for step in app.stream(next_input, config, stream_mode="updates"):
@@ -67,3 +65,17 @@ if __name__ == "__main__":
         next_input = Command(resume=answer)      # same config = same thread: continue, not restart
 
     print("\n" + app.get_state(config).values["messages"][-1].content)
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    taken = "--taken" in args                    # simulate a faster customer
+    if taken:
+        args.remove("--taken")
+    text = " ".join(args)
+    try:
+        with run_trace("build3", text) as trace_id:
+            main(text, taken, trace_id)
+    except BudgetExceeded as e:
+        print(f"\nStopped: {e}")
+    print(f"\n[trace] python -m busbuddy.report {trace_id}")

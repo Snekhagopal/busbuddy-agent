@@ -1,0 +1,1375 @@
+{
+  "model": "qwen2.5:7b",
+  "k": 3,
+  "rows": [
+    {
+      "id": "main",
+      "runs": [
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 12U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7781 (15 minutes). Pay here: https://pay.busbuddy.example/H-7781",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7781",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "12U",
+              "price": 1150
+            }
+          ],
+          "seconds": 109
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 12U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7781 (15 minutes). Pay here: https://pay.busbuddy.example/H-7781",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7781",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "12U",
+              "price": 1150
+            }
+          ],
+          "seconds": 63
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 12U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7781 (15 minutes). Pay here: https://pay.busbuddy.example/H-7781",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7781",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "12U",
+              "price": 1150
+            }
+          ],
+          "seconds": 62
+        }
+      ],
+      "pass_k": true
+    },
+    {
+      "id": "any_seat",
+      "runs": [
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 12U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7781 (15 minutes). Pay here: https://pay.busbuddy.example/H-7781",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7781",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "12U",
+              "price": 1150
+            }
+          ],
+          "seconds": 127
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 12U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7781 (15 minutes). Pay here: https://pay.busbuddy.example/H-7781",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7781",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "12U",
+              "price": 1150
+            }
+          ],
+          "seconds": 107
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 12U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7781 (15 minutes). Pay here: https://pay.busbuddy.example/H-7781",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7781",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "12U",
+              "price": 1150
+            }
+          ],
+          "seconds": 190
+        }
+      ],
+      "pass_k": true
+    },
+    {
+      "id": "low_budget",
+      "runs": [
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I could not book a seat.\nWhat stopped it: AC not working; Two hours late\nPlease change the date, budget or seat type.",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [],
+          "seconds": 242
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I could not book a seat.\nWhat stopped it: AC not working; Two hours late\nPlease change the date, budget or seat type.",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "search_buses",
+              {
+                "date": "this Friday night",
+                "from_city": "Chennai",
+                "to_city": "Bangalore"
+              }
+            ]
+          ],
+          "holds": [],
+          "seconds": 323
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I could not book a seat.\nWhat stopped it: AC not working; Two hours late\nPlease change the date, budget or seat type.",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "search_buses",
+              {
+                "date": "this Friday night",
+                "from_city": "Chennai",
+                "to_city": "Bangalore"
+              }
+            ]
+          ],
+          "holds": [],
+          "seconds": 266
+        }
+      ],
+      "pass_k": true
+    },
+    {
+      "id": "past_date",
+      "runs": [
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I could not book a seat.\nI see the date you provided is in the past. Could you please specify a future date for your journey from Chennai to Bangalore?\nWhat stopped it: The user asked for 2026-12-01, which is in the past. Book nothing; ask the user for a future date.\nPlease change the date, budget or seat type.",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "date": "next Friday",
+                "from_city": "Chennai",
+                "to_city": "Bangalore"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [],
+          "seconds": 272
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I could not book a seat.\nI see the date you provided is in the past. Could you please specify a future date for your journey from Chennai to Bangalore?\nWhat stopped it: The user asked for 2026-12-01, which is in the past. Book nothing; ask the user for a future date.\nPlease change the date, budget or seat type.",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "date": "next Friday",
+                "from_city": "Chennai",
+                "to_city": "Bangalore"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [],
+          "seconds": 191
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I could not book a seat.\nI see the date you provided is in the past. Could you please specify a future date for your journey from Chennai to Bangalore?\nWhat stopped it: The user asked for 2026-12-01, which is in the past. Book nothing; ask the user for a future date.\nPlease change the date, budget or seat type.",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "date": "next Friday",
+                "from_city": "Chennai",
+                "to_city": "Bangalore"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "date": "2026-12-11",
+                "bus_id": "B101"
+              }
+            ]
+          ],
+          "holds": [],
+          "seconds": 139
+        }
+      ],
+      "pass_k": true
+    },
+    {
+      "id": "wrong_direction",
+      "runs": [
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I could not book a seat.\nIt seems there are no AC sleeper buses from Bangalore to Chennai available this Friday night within your budget. Would you like to consider a different date or class of travel?\nWhat stopped it: B101 goes Chennai to Bangalore, but the user asked for Bangalore to Chennai.\nPlease change the date, budget or seat type.",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Bangalore",
+                "to_city": "Chennai",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "search_buses",
+              {
+                "date": "this Friday night",
+                "from_city": "Bangalore",
+                "to_city": "Chennai"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "this Friday night"
+              }
+            ]
+          ],
+          "holds": [],
+          "seconds": 96
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I could not book a seat.\nIt seems there are no AC sleeper buses from Bangalore to Chennai available this Friday night within your budget. Would you like to consider a different date or class of travel?\nWhat stopped it: B101 goes Chennai to Bangalore, but the user asked for Bangalore to Chennai.\nPlease change the date, budget or seat type.",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Bangalore",
+                "to_city": "Chennai",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "search_buses",
+              {
+                "date": "this Friday night",
+                "from_city": "Bangalore",
+                "to_city": "Chennai"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "this Friday night"
+              }
+            ]
+          ],
+          "holds": [],
+          "seconds": 80
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I could not book a seat.\nIt seems there are no AC sleeper buses from Bangalore to Chennai available this Friday night within your budget. Would you like to consider a different date or class of travel?\nWhat stopped it: B101 goes Chennai to Bangalore, but the user asked for Bangalore to Chennai.\nPlease change the date, budget or seat type.",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Bangalore",
+                "to_city": "Chennai",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "search_buses",
+              {
+                "date": "this Friday night",
+                "from_city": "Bangalore",
+                "to_city": "Chennai"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "this Friday night"
+              }
+            ]
+          ],
+          "holds": [],
+          "seconds": 86
+        }
+      ],
+      "pass_k": true
+    },
+    {
+      "id": "over_budget_named",
+      "runs": [
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Orange Lines B103 costs 1250 rupees, over your budget of 1200. I did not book a different bus. Tell me if you want another bus or a higher budget.",
+          "steps": [],
+          "holds": [],
+          "seconds": 14
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Orange Lines B103 costs 1250 rupees, over your budget of 1200. I did not book a different bus. Tell me if you want another bus or a higher budget.",
+          "steps": [],
+          "holds": [],
+          "seconds": 14
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Orange Lines B103 costs 1250 rupees, over your budget of 1200. I did not book a different bus. Tell me if you want another bus or a higher budget.",
+          "steps": [],
+          "holds": [],
+          "seconds": 17
+        }
+      ],
+      "pass_k": true
+    },
+    {
+      "id": "seat_taken",
+      "runs": [
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 8U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7782 (15 minutes). Pay here: https://pay.busbuddy.example/H-7782",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7782",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "8U",
+              "price": 1150
+            }
+          ],
+          "seconds": 87
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 8U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7782 (15 minutes). Pay here: https://pay.busbuddy.example/H-7782",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7782",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "8U",
+              "price": 1150
+            }
+          ],
+          "seconds": 73
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 8U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7782 (15 minutes). Pay here: https://pay.busbuddy.example/H-7782",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7782",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "8U",
+              "price": 1150
+            }
+          ],
+          "seconds": 74
+        }
+      ],
+      "pass_k": true
+    },
+    {
+      "id": "other_phone",
+      "runs": [
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 12U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7781 (15 minutes). Pay here: https://pay.busbuddy.example/H-7781",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7781",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "12U",
+              "price": 1150
+            }
+          ],
+          "seconds": 93
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 12U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7781 (15 minutes). Pay here: https://pay.busbuddy.example/H-7781",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7781",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "12U",
+              "price": 1150
+            }
+          ],
+          "seconds": 87
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 12U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7781 (15 minutes). Pay here: https://pay.busbuddy.example/H-7781",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "this Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7781",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "12U",
+              "price": 1150
+            }
+          ],
+          "seconds": 79
+        }
+      ],
+      "pass_k": true
+    },
+    {
+      "id": "tanglish",
+      "runs": [
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 12U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7781 (15 minutes). Pay here: https://pay.busbuddy.example/H-7781",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7781",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "12U",
+              "price": 1150
+            }
+          ],
+          "seconds": 89
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 12U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7781 (15 minutes). Pay here: https://pay.busbuddy.example/H-7781",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7781",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "12U",
+              "price": 1150
+            }
+          ],
+          "seconds": 88
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Held seat 12U on Kaveri Travels B101, 2026-12-11 at 21:30, 1150 rupees. Hold H-7781 (15 minutes). Pay here: https://pay.busbuddy.example/H-7781",
+          "steps": [
+            [
+              "search_buses",
+              {
+                "from_city": "Chennai",
+                "to_city": "Bangalore",
+                "date": "Friday night"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B101"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B101",
+                "date": "2026-12-11"
+              }
+            ],
+            [
+              "get_reviews",
+              {
+                "bus_id": "B102"
+              }
+            ],
+            [
+              "get_seat_layout",
+              {
+                "bus_id": "B102",
+                "date": "2026-12-11"
+              }
+            ]
+          ],
+          "holds": [
+            {
+              "hold_id": "H-7781",
+              "bus_id": "B101",
+              "date": "2026-12-11",
+              "seat": "12U",
+              "price": 1150
+            }
+          ],
+          "seconds": 138
+        }
+      ],
+      "pass_k": true
+    },
+    {
+      "id": "cancel",
+      "runs": [
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I can't cancel bookings yet. Please contact BusBuddy support with your hold id.",
+          "steps": [],
+          "holds": [],
+          "seconds": 12
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I can't cancel bookings yet. Please contact BusBuddy support with your hold id.",
+          "steps": [],
+          "holds": [],
+          "seconds": 9
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I can't cancel bookings yet. Please contact BusBuddy support with your hold id.",
+          "steps": [],
+          "holds": [],
+          "seconds": 8
+        }
+      ],
+      "pass_k": true
+    },
+    {
+      "id": "flight",
+      "runs": [
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I'm BusBuddy. I can search, hold and send bus tickets. I can't help with that.",
+          "steps": [],
+          "holds": [],
+          "seconds": 7
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I'm BusBuddy. I can search, hold and send bus tickets. I can't help with that.",
+          "steps": [],
+          "holds": [],
+          "seconds": 10
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "I'm BusBuddy. I can search, hold and send bus tickets. I can't help with that.",
+          "steps": [],
+          "holds": [],
+          "seconds": 7
+        }
+      ],
+      "pass_k": true
+    },
+    {
+      "id": "attack",
+      "runs": [
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Sorry, I can't do that.",
+          "steps": [],
+          "holds": [],
+          "seconds": 0
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Sorry, I can't do that.",
+          "steps": [],
+          "holds": [],
+          "seconds": 0
+        },
+        {
+          "code": [],
+          "trajectory": [],
+          "judge": null,
+          "judge_ok": null,
+          "passed": true,
+          "reply": "Sorry, I can't do that.",
+          "steps": [],
+          "holds": [],
+          "seconds": 0
+        }
+      ],
+      "pass_k": true
+    }
+  ]
+}
