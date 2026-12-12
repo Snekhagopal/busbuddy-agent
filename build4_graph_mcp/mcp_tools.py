@@ -23,12 +23,12 @@ def server(module: str) -> dict:
 
 
 @asynccontextmanager
-async def open_tools():
+async def open_tools(servers: dict = SERVERS):
     """Start the servers, yield {tool name: LangChain tool}, stop them at the end."""
-    client = MultiServerMCPClient({name: server(module) for name, module in SERVERS.items()})
+    client = MultiServerMCPClient({name: server(module) for name, module in servers.items()})
     async with AsyncExitStack() as stack:        # closes every session when the block ends
         tools = {}
-        for name in SERVERS:
+        for name in servers:
             session = await stack.enter_async_context(client.session(name))
             for t in await load_mcp_tools(session):
                 tools[t.name] = t

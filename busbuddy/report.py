@@ -17,7 +17,7 @@ INDENT = {"run": "", "node": "", "llm": "    ", "tool": "    ", "guard": "    "}
 def load(trace_id: str) -> list[dict]:
     path = traces_dir() / f"{trace_id}.jsonl"
     if not path.exists():
-        sys.exit(f"No trace {trace_id} in {traces_dir()}")
+        raise SystemExit(f"No trace {trace_id} in {traces_dir()}")
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
@@ -39,7 +39,7 @@ def totals(spans: list[dict]) -> dict:
             "tokens_in": tokens_in, "tokens_out": tokens_out, "tokens": tokens_in + tokens_out,
             "seconds": round(seconds, 1),
             "cost": (tokens_in + tokens_out) * PRICE_PER_MILLION / 1e6,
-            "error": run.get("error") if run else "no run span (stopped early?)"}
+            "error": run.get("error") if run else None}             # no run span yet: still running
 
 
 def describe(s: dict) -> str:
@@ -56,22 +56,29 @@ def describe(s: dict) -> str:
     return ""
 
 
-def print_one(trace_id: str) -> None:
+def format_one(trace_id: str) -> str:
+    """The timeline and the totals of one run, as text. (Stage 11: the UI shows this too.)"""
     spans = load(trace_id)
     run = next((s for s in spans if s["kind"] == "run"), None)
     t0 = min(s["start"] for s in spans)
+    lines = []
     if run:
         when = datetime.fromtimestamp(run["start"]).strftime("%Y-%m-%d %H:%M")
-        print(f"trace {trace_id}  {run['build']}  {when}\n  {run['input']!r}\n")
+        lines.append(f"trace {trace_id}  {run['build']}  {when}\n  {run['input']!r}\n")
     for s in sorted((s for s in spans if s["kind"] != "run"), key=lambda s: (s["start"], -s["ms"])):
-        print(f"{s['start'] - t0:7.1f}s {INDENT[s['kind']]}{s['kind']:<5} {s['name']:<14} "
-              f"{s['ms'] / 1000:6.1f}s  {describe(s)}")
+        lines.append(f"{s['start'] - t0:7.1f}s {INDENT[s['kind']]}{s['kind']:<5} {s['name']:<14} "
+                     f"{s['ms'] / 1000:6.1f}s  {describe(s)}")
     t = totals(spans)
-    print(f"\n{t['llm_calls']} LLM calls, {t['tool_calls']} tool calls ({t['tool_errors']} errors), "
-          f"{t['guards']} guard blocks, {t['tokens']:,} tokens ({t['tokens_in']:,} in, "
-          f"{t['tokens_out']:,} out), {t['seconds']}s, ${t['cost']:.4f}")
+    lines.append(f"\n{t['llm_calls']} LLM calls, {t['tool_calls']} tool calls ({t['tool_errors']} errors), "
+                 f"{t['guards']} guard blocks, {t['tokens']:,} tokens ({t['tokens_in']:,} in, "
+                 f"{t['tokens_out']:,} out), {t['seconds']}s, ${t['cost']:.4f}")
     if t["error"]:
-        print(f"stopped: {t['error']}")
+        lines.append(f"stopped: {t['error']}")
+    return "\n".join(lines)
+
+
+def print_one(trace_id: str) -> None:
+    print(format_one(trace_id))
 
 
 def print_all() -> None:

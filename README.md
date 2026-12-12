@@ -1,6 +1,6 @@
-# BusBuddy: a bus-booking AI agent, built 4 ways
+# BusBuddy: a bus-booking AI agent
 
-![tests](https://github.com/YOUR-USERNAME/busbuddy-agent/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/Snekhagopal/busbuddy-agent/actions/workflows/tests.yml/badge.svg)
 
 One message in, one bus seat held out: BusBuddy searches buses, reads the reviews, picks a seat, asks you before it holds anything, then sends the ticket to your WhatsApp. It runs **free on an 8 GB laptop** with a local open model (Qwen 2.5 7B through Ollama).
 
@@ -35,6 +35,22 @@ flowchart TD
     B --> W[notify: WhatsApp to your own phone]
 ```
 
+## Live buses from the web (Build 6)
+
+```bash
+python -m build6_web.run "Chennai to Madurai tomorrow night, AC sleeper under 1000"
+python -m ui.app          # choose "Live web"
+```
+
+Builds 1 to 5 use 5 sample buses in `data/seed.json`, so tests and evals always see the same data.
+Build 6 works for any route: `router -> web_search -> choose -> answer`. It searches the web (no API key),
+reads the route pages of known bus sites, and gives you the best match with a link.
+
+What it can not do: hold a seat, take payment, show free seat numbers, or promise the fare for your
+day. Bus sites list fares for a day they pick, so check your date on the site. Free search engines limit
+how often you ask, and some sites refuse automated reads, so the number of buses changes between runs.
+Only your cities and bus type go to the search engine.
+
 ## The same agent, 4 ways
 
 | Build | What it adds | LLM calls | Tokens | Seconds |
@@ -51,7 +67,7 @@ The loops (1, 2) let the model ask for every tool one by one, and send the whole
 
 ## Proof
 
-- **102 tests**, no model needed. GitHub Actions runs them on every push. `pytest -m llm` runs 10 more against the real model.
+- **120 tests**, no model needed. GitHub Actions runs them on every push. `pytest -m llm` runs 10 more against the real model.
 - **A 12-case eval** (`evals/`): code checks for the result and for the steps the agent took, plus an LLM judge that is shown but not scored. The first run scored **8/12**. The eval found 4 real bugs: it booked a past date, it could not explain a named bus over budget, it gave a vague give-up message, and one answer ran away after a seat was taken. After fixes in code: **12/12**.
 - **Tracing** (`busbuddy/trace.py`): every run writes each node, model call (tokens in and out, tokens per second), tool call and guard block to `traces/`. A token budget stops a run that goes over 60,000 tokens.
 
@@ -73,7 +89,7 @@ $ python -m busbuddy.report --last
 You need Python 3.12 and [Ollama](https://ollama.com).
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/busbuddy-agent.git && cd busbuddy-agent
+git clone https://github.com/Snekhagopal/busbuddy-agent.git && cd busbuddy-agent
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ollama pull qwen2.5:7b
@@ -100,12 +116,14 @@ Real bus and payment APIs (a payment provider in test mode), memory of the user'
 
 ```text
 busbuddy/          shared code: tools, guards, router, prompts, dates, trace, report
-servers/           3 MCP servers: bus, payment, WhatsApp
+servers/           4 MCP servers: bus, payment, WhatsApp, web
 build1_plain/      Build 1: plain tool loop
 build2_mcp/        Build 2: the loop with MCP tools
 build3_graph/      Build 3: LangGraph
 build4_graph_mcp/  Build 4: LangGraph with MCP tools
 build5_team/       stretch: manager and specialist agents
+build6_web/        Build 6: live buses from the web
+ui/                the chat page
 evals/             12 golden cases, graders, LLM judge, saved results
 tests/             pytest
 ```

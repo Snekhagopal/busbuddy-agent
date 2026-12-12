@@ -5,3 +5,7 @@ langchain-ollama==1.2.0
 langchain-mcp-adapters==0.3.2
 pytest==9.2.0
 pytest-asyncio==1.5.0
+gradio==6.33.0
+ddgs==9.16.1
+httpx==0.29.0
+lxml==6.2.1

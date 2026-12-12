@@ -55,21 +55,39 @@ def log_span(trace_id: str | None, kind: str, name: str, start: float, end: floa
         f.write(json.dumps(row, default=str) + "\n")
 
 
+def new_trace_id() -> str:
+    return uuid4().hex[:8]
+
+
 @contextmanager
-def run_trace(build: str, user_text: str = ""):
-    """Wrap one whole run:  with run_trace("build4", text) as trace_id: ..."""
-    trace_id = uuid4().hex[:8]
+def use_trace(trace_id: str):
+    """Make trace_id the current run for the code inside the with block."""
     token = _current.set(trace_id)
-    _tokens[trace_id] = 0
-    start, extra = time.time(), {"build": build, "input": user_text[:200]}
     try:
         yield trace_id
+    finally:
+        _current.reset(token)
+
+
+def end_trace(trace_id: str, build: str, start: float, user_text: str = "", error: str | None = None) -> None:
+    """Write the run span: total time and tokens. Call it once, when the run is over."""
+    extra = {"build": build, "input": user_text[:200], **({"error": error} if error else {})}
+    log_span(trace_id, "run", build, start, time.time(), tokens=_tokens.pop(trace_id, 0), **extra)
+
+
+@contextmanager
+def run_trace(build: str, user_text: str = ""):
+    """Wrap one whole run:  with run_trace("build4", text) as trace_id: ...
+    (Stage 11: the UI uses the three parts on their own, because one booking spans several clicks.)"""
+    trace_id, start, error = new_trace_id(), time.time(), None
+    try:
+        with use_trace(trace_id):
+            yield trace_id
     except BaseException as e:
-        extra["error"] = f"{type(e).__name__}: {e}"
+        error = f"{type(e).__name__}: {e}"
         raise
     finally:
-        log_span(trace_id, "run", build, start, time.time(), tokens=_tokens.pop(trace_id, 0), **extra)
-        _current.reset(token)
+        end_trace(trace_id, build, start, user_text, error)
 
 
 def tokens_per_second(count, duration_ns) -> float | None:
