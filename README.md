@@ -1,6 +1,6 @@
 # BusBuddy: a bus-booking AI agent
 
-![tests](https://github.com/YOUR-USERNAME/busbuddy-agent/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/Snekhagopal/busbuddy-agent/actions/workflows/tests.yml/badge.svg)
 
 One message in, one bus seat held out: BusBuddy searches buses, reads the reviews, picks a seat, asks you before it holds anything, then sends the ticket to your WhatsApp. It runs **free on an 8 GB laptop** with a local open model (Qwen 2.5 7B through Ollama).
 
@@ -89,7 +89,7 @@ $ python -m busbuddy.report --last
 You need Python 3.12 and [Ollama](https://ollama.com).
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/busbuddy-agent.git && cd busbuddy-agent
+git clone https://github.com/Snekhagopal/busbuddy-agent.git && cd busbuddy-agent
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ollama pull qwen2.5:7b
