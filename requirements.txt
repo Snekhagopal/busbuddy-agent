@@ -9,3 +9,5 @@ gradio==6.33.0
 ddgs==9.16.1
 httpx==0.29.0
 lxml==6.2.1
+fastapi==0.165.2
+uvicorn==0.55.0

@@ -101,6 +101,21 @@ python -m busbuddy.report --last
 Add `--taken` to watch another customer take your seat while you decide, and the agent pick another one.
 Run the eval with `caffeinate -i python -m evals.run_eval --k 1` (about 25 minutes on an 8 GB Mac).
 
+### The web page
+
+A Next.js page (`frontend/`) talks to the agent through a small FastAPI server (`api/server.py`). You also need Node.js.
+
+```bash
+# terminal 1, in the project folder (Ollama must be running)
+source .venv/bin/activate && python -m api.server     # http://127.0.0.1:8000
+
+# terminal 2
+cd frontend && npm install && npm run dev             # http://localhost:3000
+```
+
+Choose "Find real buses" for live web search, or "Full booking demo" for the whole agent on the sample buses.
+The model runs on your computer, so an answer can take a minute or two: press Stop, or ask again, to end it.
+
 ## What I learned from a small local model
 
 - **Rules go in code, not in the prompt.** The 7B model skipped steps, invented hold ids and once booked a date that had passed. Guards, the critic's day and direction checks, and `check_named` are plain Python.
@@ -123,7 +138,9 @@ build3_graph/      Build 3: LangGraph
 build4_graph_mcp/  Build 4: LangGraph with MCP tools
 build5_team/       stretch: manager and specialist agents
 build6_web/        Build 6: live buses from the web
-ui/                the chat page
+ui/                the Gradio chat page
+api/               FastAPI bridge for the web page
+frontend/          the Next.js web page
 evals/             12 golden cases, graders, LLM judge, saved results
 tests/             pytest
 ```

@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* Petrol blues for the page, and the yellow plate every Indian bus carries. */
+@theme inline {
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+  --color-ink: #12262d;
+  --color-soft: #52666e;
+  --color-line: #cfdbdf;
+  --color-mist: #eff4f5;
+  --color-petrol: #0f5468;
+  --color-petrol-dark: #0a3d4c;
+  --color-plate: #ffcc1a;
+  --color-alert: #b3261e;
+  --color-good: #1c7a3f;
+}
+
+:root {
+  color-scheme: light;
+}

@@ -98,12 +98,20 @@ class Agent:
             except Exception as e:                       # BudgetExceeded, Ollama not running, ...
                 events.put(("__error__", e))
 
-        asyncio.run_coroutine_threadsafe(job(), self.loop)
-        while True:
-            node, update = events.get()
-            yield node, update
-            if node in ("__end__", "__error__"):
-                return
+        future = asyncio.run_coroutine_threadsafe(job(), self.loop)
+        try:
+            while True:
+                try:
+                    node, update = events.get(timeout=0.5)
+                except queue.Empty:
+                    if booking.get("cancelled"):         # set by the web page's Stop, or a newer booking
+                        return
+                    continue
+                yield node, update
+                if node in ("__end__", "__error__"):
+                    return
+        finally:
+            future.cancel()                              # stopped early: cancel the model call too, so Ollama is free
 
     def take_seat(self, booking: dict) -> str:
         """For the demo: another customer holds the seat while you decide."""
